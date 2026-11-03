@@ -23,6 +23,25 @@
     nix-index-database.inputs.nixpkgs.follows = "nixpkgs";
     agent-skills.url = "github:Kyure-A/agent-skills-nix";
     agent-skills.inputs.nixpkgs.follows = "nixpkgs";
+    # Agent skill and plugin sources (see modules/home/ai.nix)
+    addyosmani-agent-skills.url = "github:addyosmani/agent-skills";
+    addyosmani-agent-skills.flake = false;
+    agent-browser-skills.url = "github:vercel-labs/agent-browser";
+    agent-browser-skills.flake = false;
+    apollo-skills.url = "github:apollographql/skills";
+    apollo-skills.flake = false;
+    egm.url = "github:google/elephant-goldfish-model/v0.1.0";
+    egm.flake = false;
+    gamedev-agent-skills.url = "github:gamedev-skills/awesome-gamedev-agent-skills";
+    gamedev-agent-skills.flake = false;
+    supabase-agent-skills.url = "github:supabase/agent-skills";
+    supabase-agent-skills.flake = false;
+    superpowers.url = "github:obra/superpowers";
+    superpowers.flake = false;
+    svelte-ai-tools.url = "github:sveltejs/ai-tools";
+    svelte-ai-tools.flake = false;
+    vercel-agent-skills.url = "github:vercel-labs/agent-skills";
+    vercel-agent-skills.flake = false;
     # @ref https://github.com/numtide/llm-agents.nix
     llm-agents.url = "github:numtide/llm-agents.nix";
     # nixpkgs' mcp-nixos is broken by the mcp 2.x bump (fastmcp-slim); upstream's flake carries its own fastmcp 4 stack.

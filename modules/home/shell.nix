@@ -39,15 +39,6 @@ in
         name = "plugin-git";
         src = pkgs.fishPlugins.plugin-git.src;
       }
-      {
-        name = "plugin-kubectl";
-        src = pkgs.fetchFromGitHub {
-          owner = "blackjid";
-          repo = "plugin-kubectl";
-          rev = "b13993eac0dcce9cb07c3c7e23dabc8b1e1f0832";
-          hash = "sha256-wCyqszs1bMtxkbGMNLJwziCcaitr/btWkhDxpGDeEQE=";
-        };
-      }
     ];
   };
 
