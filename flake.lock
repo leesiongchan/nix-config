@@ -794,6 +794,7 @@
         "nix-index-database": "nix-index-database",
         "nixpkgs": "nixpkgs_4",
         "omp": "omp",
+        "skiptools-skills": "skiptools-skills",
         "sops-nix": "sops-nix",
         "supabase-agent-skills": "supabase-agent-skills",
         "superpowers": "superpowers",
@@ -819,6 +820,22 @@
       "original": {
         "owner": "oxalica",
         "repo": "rust-overlay",
+        "type": "github"
+      }
+    },
+    "skiptools-skills": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1790718918,
+        "narHash": "sha256-CwEB3+H+WB3hCILj7sZKhaQYzDieeBLJurdqXyfZCuA=",
+        "owner": "skiptools",
+        "repo": "skills",
+        "rev": "0399f0a2046635e268b37f43f5c370b32b7557db",
+        "type": "github"
+      },
+      "original": {
+        "owner": "skiptools",
+        "repo": "skills",
         "type": "github"
       }
     },

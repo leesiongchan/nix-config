@@ -36,6 +36,8 @@
     gamedev-agent-skills.flake = false;
     supabase-agent-skills.url = "github:supabase/agent-skills";
     supabase-agent-skills.flake = false;
+    skiptools-skills.url = "github:skiptools/skills";
+    skiptools-skills.flake = false;
     superpowers.url = "github:obra/superpowers";
     superpowers.flake = false;
     svelte-ai-tools.url = "github:sveltejs/ai-tools";

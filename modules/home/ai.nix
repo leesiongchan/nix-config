@@ -86,6 +86,15 @@ in
         subdir = "plugins/claude/svelte/skills";
         filter.nameRegex = "^svelte-core-bestpractices$";
       };
+      # @ref https://github.com/skiptools/skills
+      skip-app-design = {
+        input = "skiptools-skills";
+        subdir = "plugins/skip-app-design/skills";
+      };
+      skip-testing-deployment = {
+        input = "skiptools-skills";
+        subdir = "plugins/skip-testing-deployment/skills";
+      };
       # @ref https://skills.sh/gamedev-skills/awesome-gamedev-agent-skills/bevy-ecs
       gamedev-agent-skills = {
         input = "gamedev-agent-skills";
@@ -97,6 +106,7 @@ in
     skills.enableAll = true;
 
     targets = {
+      agents.enable = true;
       claude.enable = true;
       codex.enable = true;
       omp = {
