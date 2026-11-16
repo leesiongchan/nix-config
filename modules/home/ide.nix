@@ -1,4 +1,9 @@
-{ pkgs, ... }:
+{
+  pkgs,
+  lib,
+  config,
+  ...
+}:
 
 {
   # @ref https://github.com/nix-community/home-manager/blob/master/modules/programs/helix.nix
@@ -130,6 +135,25 @@
       title_bar = {
         show_branch_status_icon = true;
       };
+    };
+  };
+
+  # Sublime Text
+  home.file."Library/Application Support/Sublime Text" = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
+    source = config.lib.file.mkOutOfStoreSymlink "${config.xdg.configHome}/sublime-text";
+  };
+  xdg.configFile = {
+    "sublime-text/Packages/Nix Managed/Package Control.sublime-settings".text = builtins.toJSON {
+      installed_packages = [
+        "Catppuccin color schemes"
+        "EditorConfig"
+        "Icons - Catppuccin"
+        "LSP"
+        "LSP-oxfmt"
+        "LSP-oxlint"
+        "LSP-rust-analyzer"
+        "Package Control"
+      ];
     };
   };
 }

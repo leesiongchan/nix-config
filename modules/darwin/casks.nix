@@ -1,5 +1,6 @@
 [
   # AI
+  { name = "herdr-app"; args = { appdir = "~/Applications"; }; }
   # "osaurus"
   # { name = "warp"; args = { appdir = "~/Applications"; }; }
 

@@ -8,7 +8,7 @@
     # Development
     # gitbutler
     # sublime-merge
-    yaak
+    # yaak
 
     # Entertainment
     spotify

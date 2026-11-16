@@ -1,4 +1,9 @@
-{ pkgs, ... }:
+{
+  pkgs,
+  lib,
+  config,
+  ...
+}:
 
 let
   shellAliases = {
@@ -33,6 +38,11 @@ in
   programs.fish = {
     inherit shellAliases;
     enable = true;
+    shellInit = ''
+      if not status is-interactive
+        ${lib.getExe config.programs.mise.package} activate fish --shims | source
+      end
+    '';
 
     plugins = [
       {

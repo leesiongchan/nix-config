@@ -17,11 +17,28 @@ let
       `jaq` instead of `jq`, `eza` instead of `ls`, `tspin` instead of `tail`.
   '';
 
+  testReviewerDescription = "Review proposed and changed tests for defect detection, redundancy, brittleness, and maintenance cost.";
+  testReviewerInstructions = builtins.readFile ./agents/test-reviewer.md;
+  testReviewContext = ''
+    - In the parent agent, for substantive behavior changes, delegate test
+      review to the `test_reviewer` custom agent:
+      - Before writing tests, provide requirements, affected files, existing
+        coverage, and proposed cases (which may be empty). Wait for its assessment.
+      - After implementation, provide the final production and test diff for
+        review, including when no tests were added. Wait for its assessment.
+      - Resolve concrete findings before declaring completion. Verify findings
+        against requirements and code; explain any disagreement with evidence.
+      - Do not add tests merely to satisfy a quota or produce a test file.
+      - Preserve required verification even when no new tests are justified.
+      - If delegation is unavailable, apply the same review criteria directly
+        and report that independent review was not performed.
+  '';
+
   # @ref https://github.com/google/elephant-goldfish-model
-  egmPlugin = builtins.path {
-    name = "egm";
-    path = inputs.egm;
-  };
+  # egmPlugin = builtins.path {
+  #   name = "egm";
+  #   path = inputs.egm;
+  # };
   # @ref https://github.com/obra/superpowers
   superpowersPlugin = builtins.path {
     name = "superpowers";
@@ -136,9 +153,9 @@ in
     enableMcpIntegration = true;
     mutableSettings = true;
 
-    context = agentContext;
+    context = agentContext + testReviewContext;
     plugins = {
-      egm = egmPlugin;
+      # egm = egmPlugin;
       superpowers = superpowersPlugin;
     };
     # @ref https://github.com/nix-community/home-manager/blob/master/modules/programs/claude-code/options.nix
@@ -180,9 +197,9 @@ in
     enableMcpIntegration = true;
     mutableSettings = true;
 
-    contextOverride = agentContext;
+    contextOverride = agentContext + testReviewContext;
     plugins = [
-      egmPlugin
+      # egmPlugin
       superpowersPlugin
     ];
     # @ref https://github.com/nix-community/home-manager/blob/master/modules/programs/codex/options.nix
@@ -192,6 +209,7 @@ in
       # The Nix package lacks the manifest required for daemon startup.
       features.daemon_auto_start = false;
       model = "gpt-6.1-sol";
+      model_auto_compact_token_limit = 500000;
       model_reasoning_effort = "high";
       notice.hide_rate_limit_model_nudge = true;
       sandbox_mode = "workspace-write";
@@ -210,9 +228,6 @@ in
       };
     };
   };
-
-  # @ref https://github.com/can1357/oh-my-pi/blob/main/docs/system-prompt-customization.md
-  home.file.".omp/agent/APPEND_SYSTEM.md".text = agentContext;
 
   # @ref https://github.com/can1357/oh-my-pi/blob/main/nix/home-manager.nix
   programs.omp = {
@@ -263,6 +278,8 @@ in
       };
     };
   };
+  # @ref https://github.com/can1357/oh-my-pi/blob/main/docs/system-prompt-customization.md
+  home.file.".omp/agent/APPEND_SYSTEM.md".text = agentContext + testReviewContext;
 
   programs.opencode = {
     enable = false;
@@ -281,4 +298,39 @@ in
     enable = false;
     package = llmAgents.pi;
   };
+
+  # Subagents
+
+  # @ref https://learn.chatgpt.com/docs/agent-configuration/subagents
+  home.file.".codex/agents/test_reviewer.toml".text = ''
+    name = "test_reviewer"
+    description = ${builtins.toJSON testReviewerDescription}
+    model = "gpt-6.1-terra"
+    model_reasoning_effort = "medium"
+    developer_instructions = ${builtins.toJSON testReviewerInstructions}
+  '';
+  # @ref https://code.claude.com/docs/en/sub-agents
+  home.file.".claude/agents/test_reviewer.md".text = ''
+    ---
+    name: test_reviewer
+    description: ${builtins.toJSON testReviewerDescription}
+    model: sonnet
+    effort: medium
+    tools: Read, Glob, Grep, Bash
+    ---
+
+    ${testReviewerInstructions}
+  '';
+  # @ref https://github.com/can1357/oh-my-pi/blob/main/docs/task-agent-discovery.md
+  home.file.".omp/agent/agents/test_reviewer.md".text = ''
+    ---
+    name: test_reviewer
+    description: ${builtins.toJSON testReviewerDescription}
+    model: "@advisor"
+    tools: read, grep, find, bash
+    spawns: []
+    ---
+
+    ${testReviewerInstructions}
+  '';
 }

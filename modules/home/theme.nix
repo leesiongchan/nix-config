@@ -29,4 +29,17 @@ in
     terminal.font_family = terminalFont;
     ui_font_family = uiFont;
   };
+
+  # Sublime Text
+  xdg.configFile."sublime-text/Packages/Nix Managed/Preferences.sublime-settings".text =
+    builtins.toJSON
+      {
+        color_scheme = "Catppuccin Mocha.sublime-color-scheme";
+        file_icon_theme = "Catppuccin Mocha.sublime-file-icons";
+        font_face = codingFont;
+        font_size = 14;
+        line_padding_bottom = 2;
+        line_padding_top = 2;
+        theme = "Adaptive.sublime-theme";
+      };
 }
