@@ -71,6 +71,10 @@ systemFunc {
       nix-homebrew = {
         inherit user;
         enable = true;
+        package = inputs.brew-src // {
+          name = "brew-7.0.18";
+          version = "7.0.18";
+        };
 
         enableRosetta = false;
         mutableTaps = false;

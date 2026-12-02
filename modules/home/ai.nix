@@ -15,6 +15,10 @@ let
     - When composing shell commands, prefer these modern CLI replacements:
       `rg` instead of `grep`, `bat` instead of `cat`, `fd` instead of `find`,
       `jaq` instead of `jq`, `eza` instead of `ls`, `tspin` instead of `tail`.
+    - For research or web search using agent-browser, use a separate session
+      with `--engine lightpanda --executable-path /opt/homebrew/bin/lightpanda`.
+      For other browser tasks, use the default Helium configuration. If a site
+      needs features Lightpanda lacks, use Helium in a separate session.
   '';
 
   testReviewerDescription = "Review proposed and changed tests for defect detection, redundancy, brittleness, and maintenance cost.";
@@ -69,6 +73,12 @@ in
     enable = true;
 
     sources = {
+      # @ref https://likec4.dev/tooling/ai-tools/
+      likec4-skills = {
+        input = "likec4-skills";
+        subdir = "skills";
+        filter.nameRegex = "^likec4-dsl$";
+      };
       agent-browser = {
         input = "agent-browser-skills";
         subdir = "skills";

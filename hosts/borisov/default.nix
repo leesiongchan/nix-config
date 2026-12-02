@@ -10,10 +10,6 @@ in
   environment.etc."resolver/metrics.harflix.lol".text = "nameserver 192.168.0.240\n";
 
   homebrew = {
-    brews = [
-      # Development
-      "lightpanda"
-    ];
     casks = [
       # AI
       # { name = "comfy"; args = { appdir = "~/Applications"; }; }
@@ -40,13 +36,24 @@ in
       "JSON Peep for Safari" = 1458969831;
       "Keepa - Price Tracker" = 1533805339;
       "Noir – Dark Mode for Safari" = 1592917505;
-
-      # Development
-      # "Xcode" = 497799835;
     };
   };
 
   home-manager.users.${user} = {
+    imports = [
+      ({ inputs, ... }: {
+        programs.claude-code.plugins.penpot-ai-kit = builtins.path {
+          name = "penpot-ai-kit";
+          path = inputs.penpot-ai-kit;
+        };
+        programs.codex.contextOverride = ''
+          - For Penpot design work, read ${inputs.penpot-ai-kit}/AGENTS.md and route requests using
+            ${inputs.penpot-ai-kit}/skills/penpot-router/SKILL.md. The kit's shared references,
+            workflows, and prompts are in ${inputs.penpot-ai-kit}.
+        '';
+      })
+    ];
+
     programs.claude-code.settings.env = {
       CLAUDE_CODE_ENABLE_TELEMETRY = "1";
       OTEL_METRICS_EXPORTER = "otlp";
@@ -102,11 +109,11 @@ in
             "blender-mcp"
           ];
         };
+        penpot.url = "https://design.harflix.lol/mcp/stream?userToken=eyJhbGciOiJBMjU2S1ciLCJlbmMiOiJBMjU2R0NNIn0.eb6Lc-_IF1Oqer8SmGoMpd336JlHWNRPz432U7wIV7l33wA8_mHqJw.sAwplHLdXBLsd7-I.XtaX2JJ-D2MGROCCDryOK7AWot3VcVW4eLd_ObL8F3fCLIHmsy5ITM0gHm5pFc7kdGU9TXaLlW0tEOgK7zjbwZmWmtTrzQs5XQ6-QmmTF9TGxkuyBcAyoKAX37nP2_31ka6--fn-xrKEbevojayEPPomNK0DKHpO5Cp2KttKSwmasZ1f8byRhmZxCRTphcevrN0IMyiFDsdJ_KyRuqlbBXs.d6woPpEseMtJhAH5KscQuQ";
+        # @ref https://docs.silverbullet.md/Integrations/MCP
+        silverbullet.url = "https://notes.harflix.lol/.mcp";
         # @ref https://developer.apple.com/documentation/xcode/giving-external-agents-access-to-xcode#Update-Intelligence-settings-to-give-external-agents-access-to-Xcode
-        xcode = {
-          command = "xcrun";
-          args = [ "mcpbridge" ];
-        };
+        xcode = { command = "xcrun"; args = [ "mcpbridge" ]; };
       };
     };
   };

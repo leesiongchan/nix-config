@@ -34,6 +34,10 @@
     egm.flake = false;
     gamedev-agent-skills.url = "github:gamedev-skills/awesome-gamedev-agent-skills";
     gamedev-agent-skills.flake = false;
+    likec4-skills.url = "github:likec4/likec4";
+    likec4-skills.flake = false;
+    penpot-ai-kit.url = "github:penpot/penpot-ai-kit";
+    penpot-ai-kit.flake = false;
     supabase-agent-skills.url = "github:supabase/agent-skills";
     supabase-agent-skills.flake = false;
     skiptools-skills.url = "github:skiptools/skills";
@@ -60,10 +64,9 @@
     homebrew-cask.url = "github:homebrew/homebrew-cask";
     homebrew-cask.flake = false;
     nix-homebrew.url = "github:zhaofengli/nix-homebrew";
-    # Temporary: nix-homebrew pins brew 7.0.4, which can't parse `resource "…", :test` in current
-    # homebrew-core. Remove once nix-homebrew bumps past it (zhaofengli/nix-homebrew#191).
+    # Keep brew compatible with the pinned core tap's bottle DSL.
     nix-homebrew.inputs.brew-src.follows = "brew-src";
-    brew-src.url = "github:Homebrew/brew/7.0.9";
+    brew-src.url = "github:Homebrew/brew/7.0.18";
     brew-src.flake = false;
     # Homebrew Taps
     hewigovens-tap.url = "github:hewigovens/homebrew-tap";
