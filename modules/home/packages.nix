@@ -17,7 +17,7 @@
     ouch     # Archive/compression tool
     pik      # Interactive process picker/killer
     procs    # Modern replacement for ps
-    proxelar # Programmable MITM proxy for HTTP/HTTPS traffic
+    # proxelar # Programmable MITM proxy for HTTP/HTTPS traffic
     sd       # Find & replace CLI (sed alternative)
     serie    # Git commit graph visualizer
     tailspin # Log file highlighter

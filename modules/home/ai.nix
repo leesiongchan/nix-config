@@ -1,5 +1,6 @@
 {
   inputs,
+  lib,
   pkgs,
   ...
 }:
@@ -16,9 +17,12 @@ let
       `rg` instead of `grep`, `bat` instead of `cat`, `fd` instead of `find`,
       `jaq` instead of `jq`, `eza` instead of `ls`, `tspin` instead of `tail`.
     - For research or web search using agent-browser, use a separate session
-      with `AGENT_BROWSER_PROVIDER= agent-browser --engine lightpanda
-      --executable-path /opt/homebrew/bin/lightpanda`. For Browserless tasks,
-      run `fnox exec --profile browserless -- agent-browser ...`.
+      with `agent-browser --engine lightpanda --executable-path
+      /opt/homebrew/bin/lightpanda`. For other
+      browser tasks, first use `fnox exec --profile
+      browserless -- agent-browser ...` with a separate session. If Browserless
+      is unavailable, use another session outside the fnox profile with
+      `agent-browser ...` to use the default configured engine.
   '';
 
   testReviewerDescription = "Review proposed and changed tests for defect detection, redundancy, brittleness, and maintenance cost.";
@@ -54,9 +58,13 @@ in
     agent-browser
   ];
 
-  home.sessionVariables = {
-    AGENT_BROWSER_PROVIDER = "browserless";
-    BROWSERLESS_API_URL = "https://browser.harflix.lol";
+  # @ref https://agent-browser.dev/engines/lightpanda
+  home.file.".agent-browser/config.json" = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
+    text = builtins.toJSON {
+      engine = "chrome";
+      # FIXME: Resolve the Homebrew-managed executable path declaratively.
+      executablePath = "/Applications/Helium.app/Contents/MacOS/Helium";
+    };
   };
 
   # @ref https://github.com/nix-community/home-manager/blob/master/modules/programs/herdr.nix

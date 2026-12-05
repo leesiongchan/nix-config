@@ -1,5 +1,4 @@
 {
-  config,
   lib,
   pkgs,
   user,
@@ -45,7 +44,7 @@ in
     };
   };
 
-  home-manager.users.${user} = {
+  home-manager.users.${user} = { config, ... }: {
     imports = [
       ({ inputs, ... }: {
         programs.claude-code.plugins.penpot-ai-kit = builtins.path {
@@ -128,21 +127,28 @@ in
 
       settings = {
         prompt_auth = false;
-        providers.openbao = rec {
+        providers.openbao-ai = rec {
           type = "vault";
           address = "https://vault.harflix.lol";
-          path = "workstation/borisov";
+          path = "homelab/ai";
           credential_command = ''
             ${lib.getExe pkgs.vault} write -address=${lib.escapeShellArg address} -field=token auth/approle/login \
               ${lib.escapeShellArg "role_id=@${config.sops.secrets.bao_role_id.path}"} \
               ${lib.escapeShellArg "secret_id=@${config.sops.secrets.bao_secret_id.path}"}
           '';
         };
-        profiles.browserless.secrets.BROWSERLESS_API_KEY = {
-          provider = "openbao";
-          value = "browserless/TOKEN";
-          env = "exec";
-          if_missing = "error";
+        profiles.browserless.secrets = {
+          BROWSERLESS_TOKEN = {
+            provider = "openbao-ai";
+            value = "browserless/TOKEN";
+            env = "exec";
+            if_missing = "error";
+          };
+          AGENT_BROWSER_CDP = {
+            default = "wss://browser.harflix.lol/chromium?token=\${BROWSERLESS_TOKEN}";
+            env = "exec";
+            if_missing = "error";
+          };
         };
       };
     };
