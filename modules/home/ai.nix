@@ -16,9 +16,9 @@ let
       `rg` instead of `grep`, `bat` instead of `cat`, `fd` instead of `find`,
       `jaq` instead of `jq`, `eza` instead of `ls`, `tspin` instead of `tail`.
     - For research or web search using agent-browser, use a separate session
-      with `--engine lightpanda --executable-path /opt/homebrew/bin/lightpanda`.
-      For other browser tasks, use the default Helium configuration. If a site
-      needs features Lightpanda lacks, use Helium in a separate session.
+      with `AGENT_BROWSER_PROVIDER= agent-browser --engine lightpanda
+      --executable-path /opt/homebrew/bin/lightpanda`. For Browserless tasks,
+      run `fnox exec --profile browserless -- agent-browser ...`.
   '';
 
   testReviewerDescription = "Review proposed and changed tests for defect detection, redundancy, brittleness, and maintenance cost.";
@@ -54,10 +54,9 @@ in
     agent-browser
   ];
 
-  # @ref https://agent-browser.dev/engines/lightpanda
-  home.file.".agent-browser/config.json".text = builtins.toJSON {
-    engine = "chrome";
-    executablePath = "/Applications/Helium.app/Contents/MacOS/Helium";
+  home.sessionVariables = {
+    AGENT_BROWSER_PROVIDER = "browserless";
+    BROWSERLESS_API_URL = "https://browser.harflix.lol";
   };
 
   # @ref https://github.com/nix-community/home-manager/blob/master/modules/programs/herdr.nix

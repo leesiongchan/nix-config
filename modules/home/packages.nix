@@ -1,4 +1,9 @@
-{ config, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 {
   home.packages = with pkgs; [
@@ -56,6 +61,18 @@
     kubecolor.enable = true;
     mise = {
       enable = true;
+
+      # Use the upstream Apple Silicon release to avoid compiling mise on Darwin.
+      package = lib.mkIf (pkgs.stdenv.hostPlatform.system == "aarch64-darwin") (
+        pkgs.runCommand "mise-2026.11.6-bin" { meta.mainProgram = "mise"; } ''
+          install -Dm755 ${
+            pkgs.fetchurl {
+              url = "https://github.com/jdx/mise/releases/download/v2026.11.6/mise-v2026.11.6-macos-arm64";
+              hash = "sha256-i5s0WfMxveHnuDDYKd3dfNpaVYBjED5FH7qfl26RrNs=";
+            }
+          } "$out/bin/mise"
+        ''
+      );
 
       globalConfig = {
         tools = {

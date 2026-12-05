@@ -1,4 +1,10 @@
-{ pkgs, user, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  user,
+  ...
+}:
 
 let
   # The ingestion route only accepts traffic from home and Tailscale.
@@ -114,6 +120,30 @@ in
         silverbullet.url = "https://notes.harflix.lol/.mcp";
         # @ref https://developer.apple.com/documentation/xcode/giving-external-agents-access-to-xcode#Update-Intelligence-settings-to-give-external-agents-access-to-Xcode
         xcode = { command = "xcrun"; args = [ "mcpbridge" ]; };
+      };
+    };
+
+    programs.fnox = {
+      enable = true;
+
+      settings = {
+        prompt_auth = false;
+        providers.openbao = rec {
+          type = "vault";
+          address = "https://vault.harflix.lol";
+          path = "workstation/borisov";
+          credential_command = ''
+            ${lib.getExe pkgs.vault} write -address=${lib.escapeShellArg address} -field=token auth/approle/login \
+              ${lib.escapeShellArg "role_id=@${config.sops.secrets.bao_role_id.path}"} \
+              ${lib.escapeShellArg "secret_id=@${config.sops.secrets.bao_secret_id.path}"}
+          '';
+        };
+        profiles.browserless.secrets.BROWSERLESS_API_KEY = {
+          provider = "openbao";
+          value = "browserless/TOKEN";
+          env = "exec";
+          if_missing = "error";
+        };
       };
     };
   };
