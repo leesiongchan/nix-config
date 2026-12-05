@@ -16,13 +16,15 @@ let
     - When composing shell commands, prefer these modern CLI replacements:
       `rg` instead of `grep`, `bat` instead of `cat`, `fd` instead of `find`,
       `jaq` instead of `jq`, `eza` instead of `ls`, `tspin` instead of `tail`.
-    - For research or web search using agent-browser, use a separate session
-      with `agent-browser --engine lightpanda --executable-path
-      /opt/homebrew/bin/lightpanda`. For other
-      browser tasks, first use `fnox exec --profile
-      browserless -- agent-browser ...` with a separate session. If Browserless
-      is unavailable, use another session outside the fnox profile with
-      `agent-browser ...` to use the default configured engine.
+    - For research or web search using agent-browser, use a separate session with
+      `agent-browser --engine lightpanda --executable-path /opt/homebrew/bin/lightpanda`.
+      For other browser tasks, first use a separate session with
+      `fnox exec --profile browserless -- agent-browser ...`. If Browserless is
+      unavailable, use a different session with the default configured engine.
+      For authenticated browsing, including research, use a stable, site-specific
+      `--restore <name>` on each invocation to retain login state across restarts.
+      Reuse that restore name when switching sessions for the Browserless fallback.
+      Otherwise, keep research sessions ephemeral.
   '';
 
   testReviewerDescription = "Review proposed and changed tests for defect detection, redundancy, brittleness, and maintenance cost.";
@@ -225,7 +227,7 @@ in
       approvals_reviewer = "auto_review";
       # The Nix package lacks the manifest required for daemon startup.
       features.daemon_auto_start = false;
-      model = "gpt-6.1-sol";
+      model = "gpt-6.2-sol";
       model_auto_compact_token_limit = 500000;
       model_reasoning_effort = "high";
       notice.hide_rate_limit_model_nudge = true;
