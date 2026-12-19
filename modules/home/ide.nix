@@ -103,6 +103,7 @@
         opencode.type = "registry";
       };
       cli_default_open_behavior = "new_window";
+      git.worktree_directory = "../../Worktrees";
       edit_predictions = {
         allow_data_collection = "no";
         mode = "subtle";

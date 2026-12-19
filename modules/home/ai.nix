@@ -25,6 +25,8 @@ let
       `--restore <name>` on each invocation to retain login state across restarts.
       Reuse that restore name when switching sessions for the Browserless fallback.
       Otherwise, keep research sessions ephemeral.
+    - When creating a Git worktree yourself, use Worktrunk (`wt switch -c`)
+      so it is placed under the configured shared worktree directory.
   '';
 
   testReviewerDescription = "Review proposed and changed tests for defect detection, redundancy, brittleness, and maintenance cost.";
@@ -254,6 +256,7 @@ in
     package = llmAgents.omp;
 
     settings = {
+      worktree.base = "~/Worktrees";
       modelRoles = {
         smol = "opencode-go/mimo-v2.6-flash:low";
         default = "opencode-go/mimo-v2.6-pro:medium";
