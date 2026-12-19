@@ -115,6 +115,8 @@ in
           ];
         };
         penpot.url = "https://design.harflix.lol/mcp/stream?userToken=eyJhbGciOiJBMjU2S1ciLCJlbmMiOiJBMjU2R0NNIn0.eb6Lc-_IF1Oqer8SmGoMpd336JlHWNRPz432U7wIV7l33wA8_mHqJw.sAwplHLdXBLsd7-I.XtaX2JJ-D2MGROCCDryOK7AWot3VcVW4eLd_ObL8F3fCLIHmsy5ITM0gHm5pFc7kdGU9TXaLlW0tEOgK7zjbwZmWmtTrzQs5XQ6-QmmTF9TGxkuyBcAyoKAX37nP2_31ka6--fn-xrKEbevojayEPPomNK0DKHpO5Cp2KttKSwmasZ1f8byRhmZxCRTphcevrN0IMyiFDsdJ_KyRuqlbBXs.d6woPpEseMtJhAH5KscQuQ";
+        # @ref https://github.com/usekaneo/kaneo/blob/main/apps/docs/core/integrations/mcp.mdx
+        kaneo.url = "https://tasks.harflix.lol/api/mcp";
         # @ref https://docs.silverbullet.md/Integrations/MCP
         silverbullet.url = "https://notes.harflix.lol/.mcp";
         # @ref https://developer.apple.com/documentation/xcode/giving-external-agents-access-to-xcode#Update-Intelligence-settings-to-give-external-agents-access-to-Xcode

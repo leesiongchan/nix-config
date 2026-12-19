@@ -25,6 +25,10 @@ let
       `--restore <name>` on each invocation to retain login state across restarts.
       Reuse that restore name when switching sessions for the Browserless fallback.
       Otherwise, keep research sessions ephemeral.
+    - Recommend the best current approach for the user's context, grounding
+      recommendations in evidence and relevant constraints.
+    - End each final response with the next actionable item; if none remains,
+      state that no next action is needed.
     - When creating a Git worktree yourself, use Worktrunk (`wt switch -c`)
       so it is placed under the configured shared worktree directory.
   '';
